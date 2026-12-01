@@ -51,20 +51,13 @@ fn find_unique_solutions_z3(buttons: &Vec<Vec<u16>>, solution: &[u16]) -> usize 
         .collect::<Vec<Int>>();
 
     for row in matrix {
-        let meaningful_idx = row
-            .iter()
-            .enumerate()
-            .filter(|(_, e)| *e == &1)
-            .map(|(i, _)| i)
-            .collect::<Vec<usize>>();
-
         let result = row.last().unwrap();
         solver.assert(
             constraints
                 .iter()
                 .enumerate()
                 .filter_map(|(i, e)| {
-                    if meaningful_idx.contains(&i) {
+                    if row[i] == 1 {
                         return Some(e);
                     } else {
                         None

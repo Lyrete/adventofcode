@@ -72,7 +72,7 @@ fn solve(input: String) -> (u32, u32) {
         }
     }
 
-    // We presume that there is a way to find a pattern where the presents fit in the area regardless of their shape
+    // We presume that there is a way to find a pattern where the presents fit in the area regardless of their shape if they're not full square shapes
     let res1 = present_areas
         .iter()
         .map(|area| {
