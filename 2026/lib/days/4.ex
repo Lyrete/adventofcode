@@ -1,4 +1,4 @@
-defmodule Solver do
+defmodule Day4 do
   @day 4
   @example """
   rro??
@@ -51,7 +51,7 @@ defmodule Solver do
   end
 
   def solve_line(string) do
-    string |> String.graphemes() |> Solver.minimal()
+    string |> String.graphemes() |> Day4.minimal()
   end
 
   @spec solve(String.t()) :: %{p1: integer(), p2: integer()}
@@ -60,13 +60,13 @@ defmodule Solver do
       string
       |> String.trim()
       |> String.split("\n")
-      |> Enum.map(fn x -> Solver.solve_line(x) end)
+      |> Enum.map(fn x -> Day4.solve_line(x) end)
       |> Enum.sum()
 
     p2 =
       string
       |> String.replace("\n", "")
-      |> Solver.solve_line()
+      |> Day4.solve_line()
 
     %{p1: p1, p2: p2}
   end
@@ -74,18 +74,16 @@ defmodule Solver do
   def out() do
     ex_res =
       @example
-      |> Solver.solve()
+      |> Day4.solve()
 
     IO.puts("Example:")
     IO.puts("#{ex_res.p1}, #{ex_res.p2}")
 
     real_res =
       File.read!("data/#{@day}.txt")
-      |> Solver.solve()
+      |> Day4.solve()
 
     IO.puts("Real input:")
     IO.puts("#{real_res.p1}, #{real_res.p2}")
   end
 end
-
-Solver.out()

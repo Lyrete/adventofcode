@@ -1,4 +1,4 @@
-defmodule Solver do
+defmodule Day0 do
   @day 0
   @example """
   <EXAMPLE HERE>

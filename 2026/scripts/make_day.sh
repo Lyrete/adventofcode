@@ -7,7 +7,7 @@ if [[ ! "$day" =~ ^[0-9]+$ ]]; then
   exit 1
 fi
 
-out="${day}.ex"
+out="lib/days/${day}.ex"
 data_file="data/${day}.txt"
 
 for f in "$out" "$data_file"; do
@@ -19,5 +19,5 @@ done
 
 # Write .ex file and empty input file
 mkdir -p data
-sed "s/@day 0/@day $day/" template.ex > "$out"
+sed "s/@day 0/@day $day/" template.ex | sed "s/Day0/Day$day/" > "$out"
 : > "$data_file"

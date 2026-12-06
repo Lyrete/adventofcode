@@ -1,4 +1,4 @@
-defmodule Solver do
+defmodule Day2 do
   @day 2
   @waypoints %{
     "r" => 1,
@@ -30,7 +30,7 @@ defmodule Solver do
       |> String.trim()
       |> then(&("r" <> &1))
       |> String.graphemes()
-      |> Solver.get_dist()
+      |> Day2.get_dist()
 
     p2 =
       string
@@ -40,7 +40,7 @@ defmodule Solver do
       |> Enum.sort_by(fn {key, _amt} -> Map.fetch!(@rank, key) end)
       |> Enum.map(fn {key, amt} -> if key == "r", do: {key, amt}, else: {key, amt - 1} end)
       |> Enum.map_reduce(0, fn {key, amt}, acc -> {key, amt * 6 + acc} end)
-      |> then(fn {chars, loops} -> Solver.get_dist(chars) + loops end)
+      |> then(fn {chars, loops} -> Day2.get_dist(chars) + loops end)
 
     %{p1: p1, p2: p2}
   end
@@ -48,18 +48,16 @@ defmodule Solver do
   def out() do
     ex_res =
       @example
-      |> Solver.solve()
+      |> Day2.solve()
 
     IO.puts("Example:")
     IO.puts("#{ex_res.p1}, #{ex_res.p2}")
 
     real_res =
       File.read!("data/#{@day}.txt")
-      |> Solver.solve()
+      |> Day2.solve()
 
     IO.puts("Real input:")
     IO.puts("#{real_res.p1}, #{real_res.p2}")
   end
 end
-
-Solver.out()

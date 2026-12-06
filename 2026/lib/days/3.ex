@@ -1,4 +1,4 @@
-defmodule Solver do
+defmodule Day3 do
   @day 3
   @example """
   #..#..#
@@ -128,8 +128,8 @@ defmodule Solver do
     p1 =
       string
       |> String.trim()
-      |> Solver.get_coords()
-      |> Solver.find_for_each()
+      |> Day3.get_coords()
+      |> Day3.find_for_each()
       |> Enum.map(fn
         {:ok, squares} -> length(squares)
         _ -> 0
@@ -143,18 +143,16 @@ defmodule Solver do
   def out() do
     ex_res =
       @example
-      |> Solver.solve()
+      |> Day3.solve()
 
     IO.puts("Example:")
     IO.puts("#{ex_res.p1}, #{ex_res.p2}")
 
     real_res =
       File.read!("data/#{@day}.txt")
-      |> Solver.solve()
+      |> Day3.solve()
 
     IO.puts("Real input:")
     IO.puts("#{real_res.p1}, #{real_res.p2}")
   end
 end
-
-Solver.out()

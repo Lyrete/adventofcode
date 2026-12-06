@@ -1,4 +1,4 @@
-defmodule Solver do
+defmodule Day5 do
   @day 5
   @example """
   [9] [*9] [/2] [1->9] [oct] [bksp]
@@ -92,18 +92,16 @@ defmodule Solver do
   def out() do
     ex_res =
       @example
-      |> Solver.solve()
+      |> Day5.solve()
 
     IO.puts("Example:")
     IO.puts("#{ex_res.p1}, #{ex_res.p2}")
 
     real_res =
       File.read!("data/#{@day}.txt")
-      |> Solver.solve()
+      |> Day5.solve()
 
     IO.puts("Real input:")
     IO.puts("#{real_res.p1}, #{real_res.p2}")
   end
 end
-
-Solver.out()
