@@ -34,21 +34,17 @@ defmodule Day7 do
   def parse(lines) do
     lines
     |> Enum.map(fn line ->
-      [left, right] = line |> String.split(" is ")
-
-      case right do
-        "at " <> coord_string ->
+      case line |> String.split(" ") do
+        [key, _, _, coord_string] ->
           [x, y] = coord_string |> String.split(",") |> Enum.map(&String.to_integer/1)
-          {left, :coords, {x, y}}
+          {key, :coords, {x, y}}
 
-        "between " <> limits ->
-          [end1, end2] = limits |> String.split(" and ")
-          {left, :between, {end1, end2}}
+        [key, _, _, end1, _, end2] ->
+          {key, :between, {end1, end2}}
 
-        diff_str ->
-          [diff_coord, from] = diff_str |> String.split(" from ")
+        [key, _, diff_coord, _, from] ->
           [dx, dy] = diff_coord |> String.split(",") |> Enum.map(&String.to_integer/1)
-          {left, :diff, {from, {dx, dy}}}
+          {key, :diff, {from, {dx, dy}}}
       end
     end)
   end
@@ -62,7 +58,8 @@ defmodule Day7 do
 
     {x2, y2} =
       if string != @example do
-        Gaussian.find("X", ops) |> IO.inspect()
+        {_, coord} = Gaussian.find("X", ops)
+        coord
       else
         {0, 0}
       end
