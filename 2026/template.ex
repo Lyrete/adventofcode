@@ -16,18 +16,18 @@ defmodule Day0 do
   def out() do
     ex_res =
       @example
-      |> Solver.solve()
+      |> solve()
 
     IO.puts("Example:")
     IO.puts("#{ex_res.p1}, #{ex_res.p2}")
 
     real_res =
       File.read!("data/#{@day}.txt")
-      |> Solver.solve()
+      |> solve()
 
     IO.puts("Real input:")
     IO.puts("#{real_res.p1}, #{real_res.p2}")
   end
 end
 
-Solver.out()
+Day0.out()
