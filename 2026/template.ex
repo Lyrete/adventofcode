@@ -29,5 +29,3 @@ defmodule Day0 do
     IO.puts("#{real_res.p1}, #{real_res.p2}")
   end
 end
-
-Day0.out()
