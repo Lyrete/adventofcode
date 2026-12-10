@@ -137,7 +137,7 @@ defmodule Day3 do
       |> Enum.sum()
       |> IO.inspect()
 
-    %{p1: 0, p2: 0}
+    %{p1: p1, p2: 0}
   end
 
   def out() do
